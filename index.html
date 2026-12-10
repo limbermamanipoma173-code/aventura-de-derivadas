@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVENTURA DE DERIVADAS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MENU PRINCIPAL -->
+    <main id="menu" class="pantalla activa">
+        <div class="contenedor">
+            <h1>⚔ AVENTURA DE DERIVADAS</h1>
+            <p>Una aventura por el mundo del cálculo diferencial</p>
+
+            <button onclick="mostrarMapa()">
+                COMENZAR AVENTURA
+            </button>
+        </div>
+    </main>
+
+    <!-- MAPA DE NIVELES -->
+    <main id="mapa" class="pantalla">
+        <div class="contenedor">
+            <h1>MAPA DE AVENTURA</h1>
+            <p>Selecciona tu próximo desafío</p>
+
+            <div id="niveles" class="niveles"></div>
+
+            <button class="secundario" onclick="volverMenu()">
+                VOLVER AL MENÚ
+            </button>
+        </div>
+    </main>
+
+    <!-- PANTALLA DEL JUEGO -->
+    <main id="juego" class="pantalla">
+        <div class="contenedor">
+
+            <div class="barra-superior">
+                <span id="nombreNivel">Nivel 1</span>
+                <span id="puntuacion">Puntos: 0</span>
+                <span id="vidas">Vidas: 3</span>
+            </div>
+
+            <div class="progreso">
+                <div id="barraProgreso"></div>
+            </div>
+
+            <div class="pregunta">
+                <h2 id="numeroPregunta">Pregunta 1</h2>
+
+                <p id="enunciado"></p>
+
+                <div id="opciones" class="opciones"></div>
+
+                <p id="mensaje"></p>
+
+                <button id="siguiente" onclick="siguientePregunta()" hidden>
+                    SIGUIENTE
+                </button>
+            </div>
+
+            <button class="salir" onclick="salirNivel()">
+                🚪 SALIR DEL NIVEL
+            </button>
+
+        </div>
+    </main>
+
+    <!-- PANTALLA DE RESULTADOS -->
+    <main id="resultado" class="pantalla">
+        <div class="contenedor">
+            <h1 id="tituloResultado"></h1>
+            <p id="detalleResultado"></p>
+
+            <button onclick="mostrarMapa()">
+                VOLVER AL MAPA
+            </button>
+
+            <button class="secundario" onclick="repetirNivel()">
+                VOLVER A JUGAR
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
