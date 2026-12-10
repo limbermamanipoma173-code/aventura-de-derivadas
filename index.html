@@ -4,88 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AVENTURA DE DERIVADAS</title>
+
+    <title>Aventura de Derivadas</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- MENU PRINCIPAL -->
-    <main id="menu" class="pantalla activa">
-        <div class="contenedor">
-            <h1>⚔ AVENTURA DE DERIVADAS</h1>
-            <p>Una aventura por el mundo del cálculo diferencial</p>
+    <!-- PANTALLA PRINCIPAL -->
+    <section id="pantalla-inicio" class="pantalla activa">
 
-            <button onclick="mostrarMapa()">
-                COMENZAR AVENTURA
-            </button>
-        </div>
-    </main>
+        <h1>AVENTURA DE DERIVADAS</h1>
+
+        <p>
+            Supera los desafíos matemáticos
+            y conviértete en maestro de las derivadas.
+        </p>
+
+        <button id="btn-jugar">
+            COMENZAR AVENTURA
+        </button>
+
+    </section>
+
 
     <!-- MAPA DE NIVELES -->
-    <main id="mapa" class="pantalla">
-        <div class="contenedor">
-            <h1>MAPA DE AVENTURA</h1>
-            <p>Selecciona tu próximo desafío</p>
+    <section id="pantalla-niveles" class="pantalla">
 
-            <div id="niveles" class="niveles"></div>
+        <h2>MAPA DE AVENTURA</h2>
 
-            <button class="secundario" onclick="volverMenu()">
-                VOLVER AL MENÚ
+        <div id="contenedor-niveles">
+
+            <button class="nivel" data-nivel="1">
+                Nivel 1: Bosque de las potencias
             </button>
+
+            <button class="nivel" data-nivel="2">
+                Nivel 2: Cueva trigonométrica
+            </button>
+
+            <button class="nivel" data-nivel="3">
+                Nivel 3: Templo exponencial
+            </button>
+
+            <button class="nivel" data-nivel="4">
+                Nivel 4: Laberinto de la cadena
+            </button>
+
+            <button class="nivel" data-nivel="5">
+                Nivel 5: Castillo de las derivadas
+            </button>
+
         </div>
-    </main>
+
+        <button id="btn-volver-inicio">
+            VOLVER AL INICIO
+        </button>
+
+    </section>
+
 
     <!-- PANTALLA DEL JUEGO -->
-    <main id="juego" class="pantalla">
-        <div class="contenedor">
+    <section id="pantalla-juego" class="pantalla">
 
-            <div class="barra-superior">
-                <span id="nombreNivel">Nivel 1</span>
-                <span id="puntuacion">Puntos: 0</span>
+        <header class="informacion-juego">
+
+            <h2 id="titulo-nivel">Nivel 1</h2>
+
+            <div>
+                <span id="puntos">Puntos: 0</span>
                 <span id="vidas">Vidas: 3</span>
             </div>
 
-            <div class="progreso">
-                <div id="barraProgreso"></div>
+        </header>
+
+        <div id="progreso">
+            Ejercicio 1 de 3
+        </div>
+
+        <!-- ENUNCIADO -->
+        <div class="ejercicio">
+
+            <h3>Resuelve la siguiente derivada:</h3>
+
+            <div id="enunciado">
+                Aquí aparecerá el ejercicio.
             </div>
-
-            <div class="pregunta">
-                <h2 id="numeroPregunta">Pregunta 1</h2>
-
-                <p id="enunciado"></p>
-
-                <div id="opciones" class="opciones"></div>
-
-                <p id="mensaje"></p>
-
-                <button id="siguiente" onclick="siguientePregunta()" hidden>
-                    SIGUIENTE
-                </button>
-            </div>
-
-            <button class="salir" onclick="salirNivel()">
-                🚪 SALIR DEL NIVEL
-            </button>
 
         </div>
-    </main>
+
+        <!-- ÁRBOL DE DEPENDENCIA -->
+        <div class="arbol">
+
+            <h3>Árbol de dependencia</h3>
+
+            <div id="contenedor-arbol">
+                Aquí aparecerá el árbol de dependencia.
+            </div>
+
+        </div>
+
+        <!-- RESPUESTAS -->
+        <div id="opciones">
+
+            <button class="opcion"></button>
+            <button class="opcion"></button>
+            <button class="opcion"></button>
+            <button class="opcion"></button>
+
+        </div>
+
+        <div id="retroalimentacion"></div>
+
+        <button id="btn-salir-nivel">
+            SALIR DEL NIVEL
+        </button>
+
+    </section>
+
 
     <!-- PANTALLA DE RESULTADOS -->
-    <main id="resultado" class="pantalla">
-        <div class="contenedor">
-            <h1 id="tituloResultado"></h1>
-            <p id="detalleResultado"></p>
+    <section id="pantalla-resultados" class="pantalla">
 
-            <button onclick="mostrarMapa()">
-                VOLVER AL MAPA
-            </button>
+        <h2>RESULTADOS DE LA AVENTURA</h2>
 
-            <button class="secundario" onclick="repetirNivel()">
-                VOLVER A JUGAR
-            </button>
-        </div>
-    </main>
+        <p id="resultado-final"></p>
+
+        <button id="btn-reintentar">
+            VOLVER A JUGAR
+        </button>
+
+        <button id="btn-mapa">
+            VOLVER AL MAPA
+        </button>
+
+    </section>
+
 
     <script src="script.js"></script>
+
 </body>
 </html>
+

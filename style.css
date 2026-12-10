@@ -1,4 +1,8 @@
 
+/* ==================================
+   CONFIGURACIÓN GENERAL
+================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,191 +10,344 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #10152f, #25204a, #111827);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #10172b, #182c49, #10172b);
     color: white;
     min-height: 100vh;
 }
+
+/* ==================================
+   PANTALLAS
+================================== */
 
 .pantalla {
     display: none;
     min-height: 100vh;
-    padding: 30px 15px;
+    padding: 30px 20px;
+    text-align: center;
 }
 
 .pantalla.activa {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
 }
 
-.contenedor {
-    width: 100%;
-    max-width: 850px;
-    text-align: center;
-    padding: 30px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 20px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+/* ==================================
+   PANTALLA PRINCIPAL
+================================== */
+
+#pantalla-inicio h1 {
+    font-size: clamp(32px, 6vw, 60px);
+    color: #f5c542;
+    margin-bottom: 25px;
+    text-shadow: 0 0 20px #e6a817;
 }
 
-h1 {
-    color: #facc15;
-    font-size: clamp(25px, 5vw, 40px);
-    margin-bottom: 20px;
-}
-
-h2 {
-    margin-bottom: 20px;
-}
-
-p {
-    margin: 15px 0;
+#pantalla-inicio p {
+    font-size: 19px;
+    color: #d7e3f5;
+    margin-bottom: 35px;
+    max-width: 600px;
     line-height: 1.6;
 }
 
+/* ==================================
+   BOTONES
+================================== */
+
 button {
-    padding: 14px 24px;
-    margin: 10px;
     border: none;
-    border-radius: 10px;
-    background: #eab308;
-    color: #171717;
-    font-weight: bold;
     cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 15px 25px;
     transition: 0.3s;
 }
 
 button:hover {
-    background: #facc15;
-    transform: scale(1.04);
+    transform: translateY(-3px);
+    filter: brightness(1.15);
 }
 
-.secundario {
-    background: #64748b;
-    color: white;
+#btn-jugar {
+    background: linear-gradient(135deg, #f5c542, #e58a17);
+    color: #182039;
+    font-size: 19px;
+    padding: 18px 35px;
+    box-shadow: 0 5px 20px #e58a1760;
 }
 
-.salir {
-    background: #dc2626;
-    color: white;
+/* ==================================
+   MAPA DE NIVELES
+================================== */
+
+#pantalla-niveles h2 {
+    font-size: 35px;
+    color: #f5c542;
+    margin-bottom: 35px;
 }
 
-.niveles {
+#contenedor-niveles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 15px;
-    margin: 30px 0;
-}
-
-.nivel {
-    background: #27345b;
-    border: 2px solid #64748b;
-    border-radius: 15px;
-    padding: 25px 10px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.nivel:hover:not(.bloqueado) {
-    transform: translateY(-5px);
-    border-color: #facc15;
-}
-
-.nivel.bloqueado {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
-
-.nivel h3 {
-    color: #facc15;
-    margin-bottom: 10px;
-}
-
-.barra-superior {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-    color: #facc15;
-    font-weight: bold;
-}
-
-.progreso {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 20px;
     width: 100%;
-    height: 12px;
-    background: #334155;
-    border-radius: 10px;
-    overflow: hidden;
+    max-width: 850px;
     margin-bottom: 30px;
 }
 
-#barraProgreso {
-    width: 0%;
-    height: 100%;
-    background: #22c55e;
-    transition: 0.3s;
+.nivel {
+    background: linear-gradient(135deg, #263e61, #192b47);
+    color: white;
+    border: 2px solid #42658e;
+    min-height: 110px;
+    padding: 20px;
 }
 
-.pregunta {
-    background: rgba(255,255,255,0.06);
-    padding: 25px 15px;
-    border-radius: 15px;
+.nivel:hover {
+    border-color: #f5c542;
+    box-shadow: 0 0 20px #f5c54250;
+}
+
+.nivel:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    filter: grayscale(0.7);
+}
+
+/* ==================================
+   INFORMACIÓN DEL JUEGO
+================================== */
+
+.informacion-juego {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 25px;
+}
+
+.informacion-juego h2 {
+    color: #f5c542;
+}
+
+.informacion-juego span {
+    display: inline-block;
+    background: #263e61;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+#progreso {
+    color: #a9c8f0;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* ==================================
+   EJERCICIOS
+================================== */
+
+.ejercicio,
+.arbol {
+    background: #1c304c;
+    border: 1px solid #42658e;
+    border-radius: 16px;
+    padding: 25px;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
+.ejercicio h3,
+.arbol h3 {
+    color: #f5c542;
+    margin-bottom: 20px;
 }
 
 #enunciado {
-    font-size: 23px;
+    font-size: 25px;
+    color: white;
     font-weight: bold;
-    color: #facc15;
-    margin: 25px 0;
     overflow-wrap: anywhere;
 }
 
-.opciones {
+/* ==================================
+   ÁRBOL DE DEPENDENCIA
+================================== */
+
+#contenedor-arbol {
+    padding: 15px;
+    color: #d7e3f5;
+    font-size: 18px;
+}
+
+/* ==================================
+   OPCIONES DE RESPUESTA
+================================== */
+
+#opciones {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.opciones button {
+    gap: 15px;
     width: 100%;
-    margin: 0;
-    background: #334155;
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
+.opcion {
+    background: #29486c;
+    border: 2px solid #42658e;
     color: white;
-    border: 1px solid #64748b;
-    font-size: 17px;
+    min-height: 70px;
+    overflow-wrap: anywhere;
 }
 
-.opciones button:disabled {
+.opcion:hover {
+    background: #37669b;
+    border-color: #f5c542;
+}
+
+.opcion:disabled {
     cursor: default;
-    opacity: 0.85;
+    opacity: 1;
+    transform: none;
 }
 
-.opciones button.correcta {
-    background: #15803d;
+.opcion.correcta {
+    background: #176b4b;
+    border-color: #3ce59c;
 }
 
-.opciones button.incorrecta {
-    background: #b91c1c;
+.opcion.incorrecta {
+    background: #862e3c;
+    border-color: #ff6578;
 }
 
-#mensaje {
-    min-height: 30px;
+/* ==================================
+   RETROALIMENTACIÓN
+================================== */
+
+#retroalimentacion {
+    font-size: 18px;
     font-weight: bold;
+    margin: 15px;
+    min-height: 30px;
+    line-height: 1.5;
 }
 
-@media (max-width: 500px) {
-    .contenedor {
-        padding: 20px 12px;
-    }
+/* ==================================
+   BOTÓN SALIR
+================================== */
 
-    .opciones {
+#btn-salir-nivel {
+    background: #a93846;
+    color: white;
+    margin-top: 15px;
+}
+
+/* ==================================
+   RESULTADOS
+================================== */
+
+#pantalla-resultados h2 {
+    color: #f5c542;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+#resultado-final {
+    font-size: 21px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+#btn-reintentar,
+#btn-mapa,
+#btn-volver-inicio {
+    background: #315d8a;
+    color: white;
+    margin: 8px;
+}
+
+/* ==================================
+   DISEÑO PARA CELULARES
+================================== */
+
+@media (max-width: 600px) {
+
+    #contenedor-niveles {
         grid-template-columns: 1fr;
     }
 
-    .barra-superior {
-        font-size: 13px;
+    #opciones {
+        grid-template-columns: 1fr;
     }
+
+    .informacion-juego {
+        flex-direction: column;
+    }
+
+    #pantalla-inicio h1 {
+        font-size: 35px;
+    }
+
+    .ejercicio,
+    .arbol {
+        padding: 18px;
+    }
+
+    #enunciado {
+        font-size: 21px;
+    }
+
+    button {
+        width: 100%;
+    }
+
 }
+
+/* NODOS DEL ÁRBOL DE DEPENDENCIA */
+
+.nodo {
+    display: inline-block;
+    background: #294e77;
+    border: 2px solid #f5c542;
+    color: white;
+    padding: 12px 20px;
+    margin: 8px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 17px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#contenedor-arbol {
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   IMAGEN DEL ARBOL RAMIFICADO
+========================================== */
+
+.imagen-arbol {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000050;
+}
+
+
